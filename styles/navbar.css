@@ -1,0 +1,206 @@
+/* ==========================================================================
+   2. TOP UTILITY STRIP, BRAND HEADER & DUAL-STATE STICKY NAVBAR
+   ========================================================================== */
+
+.top-utility-strip {
+  background: linear-gradient(90deg, var(--mps-navy-dark) 0%, var(--mps-navy) 100%);
+  color: var(--crisp-white);
+  font-size: 0.78rem;
+  padding: 0.45rem 0;
+  border-bottom: 2px solid var(--mps-saffron);
+}
+
+.motto-strip-pill {
+  background: rgba(156, 214, 247, 0.16);
+  border: 1px solid rgba(156, 214, 247, 0.35);
+  color: var(--mps-sky-light);
+  padding: 0.2rem 0.85rem;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 0.74rem;
+}
+
+.top-brand-header {
+  background-color: var(--crisp-white);
+  position: relative;
+  z-index: 1030;
+}
+
+.school-title-main {
+  color: var(--mps-navy);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.15;
+}
+
+.school-subtitle-sub {
+  color: var(--mps-saffron);
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 0.74rem;
+}
+
+.contact-pill-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--mps-sky-tint);
+  border: 1px solid var(--border-ice);
+  color: var(--mps-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: all 0.25s ease;
+}
+
+.contact-item:hover .contact-pill-icon {
+  background-color: var(--mps-saffron);
+  border-color: var(--mps-saffron);
+  color: var(--crisp-white);
+}
+
+.social-circle-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--crisp-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.social-circle-btn:hover {
+  background-color: var(--mps-saffron);
+  color: var(--crisp-white);
+  transform: translateY(-2px);
+}
+
+/* Initial Floating Centered Navy Nav Bar */
+.initial-nav-wrapper {
+  position: relative;
+  z-index: 1025;
+  margin-bottom: -26px;
+}
+
+.initial-royal-navbar {
+  background: linear-gradient(90deg, var(--mps-navy-dark) 0%, var(--mps-navy) 50%, var(--mps-navy-dark) 100%);
+  border: 1px solid rgba(156, 214, 247, 0.28);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(11, 57, 117, 0.25);
+  padding: 0.35rem 1.4rem;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.initial-royal-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.65px;
+  padding: 0.68rem 0.95rem !important;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.initial-royal-navbar .nav-link:hover,
+.initial-royal-navbar .nav-link.active {
+  color: var(--mps-sky) !important;
+}
+
+.initial-royal-navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 0.95rem;
+  right: 0.95rem;
+  height: 2.5px;
+  background-color: var(--mps-saffron);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.initial-royal-navbar .nav-link:hover::after,
+.initial-royal-navbar .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Scrolled Fixed White Stationed Navbar */
+.scrolled-sticky-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 28px rgba(11, 57, 117, 0.1);
+  border-bottom: 2px solid var(--mps-sky);
+  transform: translateY(-110%);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  padding: 0.55rem 0;
+}
+
+.scrolled-sticky-navbar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.scrolled-sticky-navbar .nav-link {
+  color: var(--mps-navy-dark) !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  padding: 0.5rem 0.85rem !important;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.scrolled-sticky-navbar .nav-link:hover,
+.scrolled-sticky-navbar .nav-link.active {
+  color: var(--mps-saffron) !important;
+}
+
+/* Auto-Running Utility Marquee */
+.utility-marquee-box {
+  overflow: hidden;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 180px;
+  max-width: 430px;
+  background: rgba(156, 214, 247, 0.14);
+  border: 1px solid rgba(156, 214, 247, 0.35);
+  border-radius: 50px;
+  padding: 0.2rem 0.75rem;
+}
+
+.utility-marquee-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: utilityMarqueeScroll 12s linear infinite;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.utility-marquee-box:hover .utility-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes utilityMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}

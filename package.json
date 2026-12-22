@@ -1,0 +1,20 @@
+{
+  "name": "mangadu-public-school-nextjs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mangadu Public School, Chennai — Next.js App Router website converted from the Bootstrap 5 HTML5 prototype.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.5.2",
+    "aos": "^2.3.4",
+    "bootstrap": "^5.3.3",
+    "next": "^15.3.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

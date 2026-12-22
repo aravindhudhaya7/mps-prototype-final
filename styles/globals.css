@@ -1,0 +1,239 @@
+/* ==========================================================================
+   1. OFFICIAL MPS CREST COLOR SYSTEM & STRICT POPPINS TYPOGRAPHY
+   ========================================================================== */
+
+:root {
+  --mps-navy: #0b3975;
+  /* Deep Cobalt/Navy from crest text, tree & India map */
+  --mps-navy-dark: #0f294a;
+  /* Deeper Midnight Navy */
+  --mps-sky: #9cd6f7;
+  /* Signature Sky Blue from crest backdrop */
+  --mps-sky-light: #bce4fa;
+  /* Soft Sky Highlight */
+  --mps-sky-tint: #eef8fe;
+  /* Ultra-light Ice Blue Surface */
+  --mps-saffron: #e38627;
+  /* Warm Saffron/Amber from crest schoolhouse & trunk */
+  --mps-saffron-hover: #c96f16;
+  --mps-gold-soft: #fff6eb;
+  /* Warm Saffron Tint */
+  --crisp-white: #ffffff;
+  --slate-surface: #f5f9fd;
+  --border-ice: #d6eaf8;
+  --text-body: #334155;
+}
+
+/* Enforce ONLY Poppins across the entire website while preserving Font Awesome glyphs */
+*:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands) {
+  font-family: var(--font-poppins), 'Poppins', sans-serif !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--crisp-white);
+  color: var(--mps-navy-dark);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mps-sky-tint);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mps-navy);
+  border-radius: 6px;
+}
+
+/* Utility Helpers */
+.text-mps-navy {
+  color: var(--mps-navy) !important;
+}
+
+.text-mps-saffron {
+  color: var(--mps-saffron) !important;
+}
+
+.bg-mps-navy {
+  background-color: var(--mps-navy) !important;
+}
+
+.bg-mps-sky-tint {
+  background-color: var(--mps-sky-tint) !important;
+}
+
+.bg-mps-gold-soft {
+  background-color: var(--mps-gold-soft) !important;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--mps-saffron);
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 2.5px;
+  background-color: var(--mps-saffron);
+  border-radius: 2px;
+}
+
+.btn-mps-saffron {
+  background: linear-gradient(135deg, var(--mps-saffron), #f39c38);
+  color: var(--crisp-white);
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(227, 134, 39, 0.32);
+  transition: all 0.25s ease;
+}
+
+.btn-mps-saffron:hover {
+  background: linear-gradient(135deg, var(--mps-saffron-hover), var(--mps-saffron));
+  color: var(--crisp-white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(227, 134, 39, 0.42);
+}
+
+.btn-mps-navy {
+  background: linear-gradient(135deg, var(--mps-navy), #154e96);
+  color: var(--crisp-white);
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(11, 57, 117, 0.24);
+  transition: all 0.25s ease;
+}
+
+.btn-mps-navy:hover {
+  background: linear-gradient(135deg, var(--mps-navy-dark), var(--mps-navy));
+  color: var(--crisp-white);
+  transform: translateY(-2px);
+}
+
+/* Sub-page compact banner header */
+.page-hero-banner {
+  background: linear-gradient(108deg, rgba(15, 41, 74, 0.96) 0%, rgba(11, 57, 117, 0.92) 54%, rgba(15, 41, 74, 0.96) 100%);
+  color: var(--crisp-white);
+  padding: 4.5rem 0 3.25rem;
+  border-bottom: 4px solid var(--mps-saffron);
+}
+
+/* Subtle typography & layout helpers replacing inline styles */
+.mps-logo-img {
+  object-fit: contain;
+}
+
+.mps-brand-motto {
+  font-size: 0.76rem;
+}
+
+.mps-contact-label {
+  font-size: 0.68rem;
+}
+
+.mps-badge-xs {
+  font-size: 0.7rem;
+}
+
+.mps-badge-chip {
+  font-size: 0.72rem;
+}
+
+.mps-badge-modal {
+  font-size: 0.68rem;
+}
+
+.mps-section-subtext-640 {
+  max-width: 640px;
+}
+
+.mps-section-subtext-620 {
+  max-width: 620px;
+}
+
+.mps-section-subtext-600 {
+  max-width: 600px;
+}
+
+.mps-accreditation-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--mps-saffron);
+}
+
+.mps-accreditation-address {
+  font-size: 0.75rem;
+}
+
+.mps-step-final {
+  background: var(--mps-saffron);
+  border-color: #fde68a;
+}
+
+.mps-lightbox-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  max-height: 70vh;
+}
+
+.mps-lightbox-img {
+  object-fit: cover;
+}
+
+.mps-pointer-none {
+  pointer-events: none;
+}
+
+.mps-pointer-auto {
+  pointer-events: auto;
+}
+
+.mps-modal-backdrop-show {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Wing card filter transition */
+.wing-item-col {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+  .initial-nav-wrapper {
+    display: none;
+  }
+  .scrolled-sticky-navbar {
+    transform: translateY(0);
+    opacity: 1;
+    position: sticky;
+  }
+  .top-brand-header {
+    display: none;
+  }
+  .hero-content-layer {
+    padding-top: 3rem;
+  }
+  .about-image-frame img {
+    height: 370px;
+  }
+  .page-hero-banner {
+    padding: 3rem 0 2.5rem;
+  }
+}

@@ -1,0 +1,95 @@
+/* ==========================================================================
+   12. DEEP NAVY & ROYAL BLUE FOOTER & BACK TO TOP BUTTON
+   ========================================================================== */
+
+.mps-footer {
+  background: linear-gradient(165deg, var(--mps-navy) 0%, var(--mps-navy-dark) 100%);
+  color: var(--crisp-white);
+  padding-top: 4rem;
+  padding-bottom: 1.75rem;
+  border-top: 4px solid var(--mps-saffron);
+}
+
+.footer-contact-card {
+  background: rgba(156, 214, 247, 0.08);
+  border: 1px solid rgba(156, 214, 247, 0.22);
+  border-radius: 18px;
+  padding: 1.4rem;
+  height: 100%;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.footer-contact-card:hover {
+  background: rgba(156, 214, 247, 0.14);
+  transform: translateY(-3px);
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.86rem;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+  display: inline-block;
+}
+
+.footer-link:hover {
+  color: var(--mps-sky);
+  padding-left: 4px;
+}
+
+.footer-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(156, 214, 247, 0.14);
+  border: 1px solid rgba(156, 214, 247, 0.28);
+  color: var(--crisp-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.footer-social-btn:hover {
+  background: var(--mps-saffron);
+  border-color: var(--mps-saffron);
+  color: var(--crisp-white);
+  transform: translateY(-3px);
+}
+
+.back-to-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1040;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--mps-navy-dark);
+  color: var(--crisp-white);
+  border: 2px solid var(--mps-sky);
+  box-shadow: 0 10px 24px rgba(11, 57, 117, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all 0.25s ease;
+}
+
+.back-to-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  background: var(--mps-saffron);
+  border-color: var(--mps-saffron);
+  color: var(--crisp-white);
+  transform: translateY(-2px);
+}
