@@ -1,8 +1,8 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { FOOTER_SOCIALS, NAV_LINKS, SCHOOL_INFO } from '@/lib/constants';
-import { MpsCrest } from '@/components/MpsCrestSymbol';
 import { useSiteUI } from '@/components/SiteUIProvider';
 
 export default function Footer() {
@@ -19,7 +19,13 @@ export default function Footer() {
               className="d-flex align-items-center gap-3 text-decoration-none"
             >
               <div className="bg-white rounded-circle p-1 d-inline-flex align-items-center justify-content-center shadow">
-                <MpsCrest size={62} />
+                <Image
+                  src={SCHOOL_INFO.logoPath}
+                  alt="Mangadu Public School Official Logo"
+                  width={72}
+                  height={72}
+                  className="mps-logo-img"
+                />
               </div>
               <div>
                 <div className="fw-bold fs-5 text-white">
@@ -45,9 +51,12 @@ export default function Footer() {
               <a
                 href="#admissionFormCard"
                 onClick={openAdmissionModal}
-                className="btn btn-mps-saffron btn-sm rounded-pill px-3 py-2 admission-popup-trigger"
+                className="btn-header-admissions admission-popup-trigger mps-btn-admissions-footer"
               >
-                Admissions {SCHOOL_INFO.admissionYear}
+                <span className="adm-icon-badge mps-adm-badge-compact">
+                  <i className="fa-solid fa-graduation-cap" />
+                </span>
+                <span>Admissions {SCHOOL_INFO.admissionYear}</span>
               </a>
             </div>
           </div>

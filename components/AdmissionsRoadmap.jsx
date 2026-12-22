@@ -65,10 +65,12 @@ export default function AdmissionsRoadmap() {
               <a
                 href="#admissionFormCard"
                 onClick={openAdmissionModal}
-                className="btn btn-mps-saffron rounded-pill px-4 py-3 fw-semibold admission-popup-trigger"
+                className="btn-header-admissions px-4 py-3 admission-popup-trigger"
               >
-                <i className="fa-solid fa-calendar-check me-2" /> Schedule
-                Campus Visit
+                <span className="adm-icon-badge">
+                  <i className="fa-solid fa-calendar-check" />
+                </span>
+                <span>Schedule Campus Visit</span>
               </a>
             </div>
           </div>

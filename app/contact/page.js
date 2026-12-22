@@ -85,7 +85,7 @@ export default function ContactPage() {
             </div>
 
             <div className="col-lg-7">
-              <div id="admissionFormCard" className="enquiry-glass-card h-100">
+              <div id="admissionFormCard" className="enquiry-static-card h-100">
                 <div className="text-center mb-3">
                   <span className="badge bg-mps-gold-soft text-mps-saffron border border-warning-subtle rounded-pill px-3 py-1 mb-1 fw-semibold mps-badge-xs">
                     ACADEMIC YEAR 2027-28

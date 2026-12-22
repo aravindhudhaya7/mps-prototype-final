@@ -134,17 +134,67 @@ body {
   border-bottom: 4px solid var(--mps-saffron);
 }
 
-/* Subtle typography & layout helpers replacing inline styles */
+/* Standalone enquiry card (used on /admissions and /contact) */
+.enquiry-static-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  box-shadow: 0 20px 48px rgba(11, 57, 117, 0.14);
+  border: 1px solid var(--mps-sky-light);
+  padding: 1.75rem 1.65rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.enquiry-static-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--mps-navy), var(--mps-sky), var(--mps-saffron));
+}
+
+/* Helpers replacing inline styles */
 .mps-logo-img {
   object-fit: contain;
 }
 
-.mps-brand-motto {
-  font-size: 0.76rem;
+.mps-sticky-subtitle-desktop {
+  font-size: 0.65rem;
 }
 
-.mps-contact-label {
-  font-size: 0.68rem;
+.mps-sticky-subtitle-mobile {
+  font-size: 0.62rem;
+  letter-spacing: 0.5px;
+}
+
+.mps-btn-admissions-compact {
+  padding: 0.38rem 1.05rem 0.38rem 0.45rem;
+  font-size: 0.85rem;
+}
+
+.mps-btn-admissions-footer {
+  padding: 0.4rem 1.1rem 0.4rem 0.45rem;
+  font-size: 0.85rem;
+}
+
+.mps-adm-badge-compact {
+  width: 26px;
+  height: 26px;
+  font-size: 0.78rem;
+}
+
+.mps-drawer-call-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.8px;
+  opacity: 0.8;
+}
+
+.mps-drawer-call-number {
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .mps-badge-xs {
@@ -215,25 +265,227 @@ body {
 }
 
 /* Responsive Adjustments */
+@media (max-width: 1399.98px) {
+  .header-main-grid {
+    gap: 1.25rem;
+    padding: 0 1.25rem 1rem;
+  }
+  .header-crest-logo {
+    width: clamp(95px, 10vw, 160px);
+    height: clamp(95px, 10vw, 160px);
+  }
+  .header-divider-v {
+    height: 110px;
+  }
+  .initial-royal-navbar {
+    max-width: 900px;
+  }
+}
+
 @media (max-width: 991.98px) {
-  .initial-nav-wrapper {
-    display: none;
+  body {
+    padding-top: 66px;
   }
   .scrolled-sticky-navbar {
-    transform: translateY(0);
-    opacity: 1;
-    position: sticky;
+    transform: none !important;
+    opacity: 1 !important;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1050;
+  }
+  .scrolled-sticky-navbar .container {
+    flex-wrap: wrap !important;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .scrolled-sticky-navbar .navbar-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    max-width: calc(100% - 54px);
+    margin-right: 0;
+  }
+  .scrolled-sticky-navbar .navbar-collapse {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 285px;
+    max-width: 82vw;
+    height: 100vh;
+    background-color: #304F9D;
+    z-index: 1080;
+    padding: 1.25rem 1.4rem 2rem;
+    overflow-y: auto;
+    box-shadow: -8px 0 32px rgba(11, 25, 56, 0.45);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    display: block !important;
+    text-align: left;
+  }
+  .scrolled-sticky-navbar .navbar-collapse.show {
+    transform: translateX(0);
+  }
+  .scrolled-sticky-navbar #stickyNavLinks {
+    align-items: stretch !important;
+    margin-top: 0.75rem !important;
+    gap: 0 !important;
+  }
+  .scrolled-sticky-navbar #stickyNavLinks .nav-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .scrolled-sticky-navbar #stickyNavLinks .nav-link {
+    color: #ffffff !important;
+    font-size: 0.98rem;
+    font-weight: 600;
+    padding: 0.85rem 0.25rem !important;
+    text-transform: none;
+  }
+  .scrolled-sticky-navbar #stickyNavLinks .nav-link:hover,
+  .scrolled-sticky-navbar #stickyNavLinks .nav-link.active {
+    color: var(--mps-sky) !important;
+  }
+  .mobile-drawer-close {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.45rem;
+    line-height: 1;
+    padding: 0.25rem 0.4rem;
+    margin-left: auto;
+    display: block;
+    cursor: pointer;
+  }
+  .mobile-drawer-call {
+    margin-top: 1.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .mobile-drawer-call-icon {
+    font-size: 1.35rem;
+    color: #ffffff;
+    margin-top: 0.15rem;
+  }
+  .scrolled-sticky-navbar .navbar-brand img {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+  .scrolled-sticky-navbar .school-title-main {
+    font-size: clamp(0.78rem, 3.6vw, 0.98rem) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .scrolled-sticky-navbar .school-subtitle-sub {
+    font-size: clamp(0.46rem, 2.1vw, 0.6rem) !important;
+    letter-spacing: 0.2px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .scrolled-sticky-navbar .navbar-toggler {
+    flex-shrink: 0;
+    padding: 0.25rem 0.4rem;
+  }
+  .initial-nav-wrapper {
+    display: none;
   }
   .top-brand-header {
     display: none;
   }
+  .hero-section {
+    min-height: 520px;
+  }
+  .hero-carousel,
+  .hero-carousel .carousel-inner,
+  .hero-carousel .carousel-item {
+    min-height: 520px;
+  }
   .hero-content-layer {
-    padding-top: 3rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    padding-right: 52px;
   }
   .about-image-frame img {
-    height: 370px;
+    height: 340px;
   }
   .page-hero-banner {
     padding: 3rem 0 2.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-carousel-control {
+    display: none !important;
+  }
+  .hero-content-layer .btn-mps-saffron {
+    background: linear-gradient(135deg, #1b73c9 0%, #2596e8 100%);
+    border-color: transparent;
+    color: var(--crisp-white);
+    box-shadow: 0 6px 16px rgba(27, 115, 201, 0.35);
+  }
+  .hero-section {
+    min-height: 480px;
+  }
+  .hero-carousel,
+  .hero-carousel .carousel-inner,
+  .hero-carousel .carousel-item {
+    min-height: 480px;
+  }
+  .hero-content-layer {
+    padding-left: 1rem;
+    padding-right: 3.5rem;
+  }
+  .hero-content-layer h1,
+  .hero-content-layer h2,
+  .hero-content-layer .display-5 {
+    font-size: clamp(1.55rem, 6vw, 2.25rem) !important;
+    line-height: 1.2;
+  }
+  .hero-content-layer p {
+    font-size: clamp(0.88rem, 3.5vw, 1rem);
+  }
+  .about-image-frame img {
+    height: 260px;
+  }
+  .section-heading,
+  h2.fw-bold {
+    font-size: clamp(1.35rem, 4.8vw, 1.85rem);
+  }
+}
+
+@media (max-width: 430px) {
+  .scrolled-sticky-navbar .school-title-main {
+    font-size: 0.85rem !important;
+  }
+  .scrolled-sticky-navbar .school-subtitle-sub {
+    font-size: 0.58rem !important;
+  }
+  .hero-content-layer {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-right: 46px;
+  }
+  .btn,
+  .btn-enquiry-submit,
+  .btn-header-admissions {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

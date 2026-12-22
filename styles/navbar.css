@@ -1,5 +1,5 @@
 /* ==========================================================================
-   2. TOP UTILITY STRIP, BRAND HEADER & DUAL-STATE STICKY NAVBAR
+   2. TOP UTILITY STRIP, BRAND HEADER, CONTACT BAR, ROYAL NAVBAR & STICKY NAVBAR
    ========================================================================== */
 
 .top-utility-strip {
@@ -10,57 +10,7 @@
   border-bottom: 2px solid var(--mps-saffron);
 }
 
-.motto-strip-pill {
-  background: rgba(156, 214, 247, 0.16);
-  border: 1px solid rgba(156, 214, 247, 0.35);
-  color: var(--mps-sky-light);
-  padding: 0.2rem 0.85rem;
-  border-radius: 50px;
-  font-weight: 500;
-  font-size: 0.74rem;
-}
-
-.top-brand-header {
-  background-color: var(--crisp-white);
-  position: relative;
-  z-index: 1030;
-}
-
-.school-title-main {
-  color: var(--mps-navy);
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  line-height: 1.15;
-}
-
-.school-subtitle-sub {
-  color: var(--mps-saffron);
-  font-weight: 600;
-  letter-spacing: 1px;
-  font-size: 0.74rem;
-}
-
-.contact-pill-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: var(--mps-sky-tint);
-  border: 1px solid var(--border-ice);
-  color: var(--mps-navy);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-  transition: all 0.25s ease;
-}
-
-.contact-item:hover .contact-pill-icon {
-  background-color: var(--mps-saffron);
-  border-color: var(--mps-saffron);
-  color: var(--crisp-white);
-}
-
-.social-circle-btn {
+.top-utility-strip .social-circle-btn {
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -74,38 +24,241 @@
   transition: all 0.25s ease;
 }
 
-.social-circle-btn:hover {
+.top-utility-strip .social-circle-btn:hover {
   background-color: var(--mps-saffron);
   color: var(--crisp-white);
   transform: translateY(-2px);
 }
 
-/* Initial Floating Centered Navy Nav Bar */
+.top-brand-header {
+  background-color: #EEF7FF;
+  position: relative;
+  z-index: 1030;
+  padding-top: 1.5rem;
+  padding-bottom: 0;
+}
+
+.header-main-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 0 2rem 1.25rem;
+}
+
+.header-branding-link {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  text-decoration: none;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.header-crest-logo {
+  width: clamp(110px, 12vw, 225px);
+  height: clamp(110px, 12vw, 225px);
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(11, 57, 117, 0.08));
+}
+
+.header-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.school-title-main {
+  color: #1c3f8a;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.55vw, 3.05rem);
+  letter-spacing: 0.8px;
+  line-height: 1.12;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.school-subtitle-sub {
+  color: var(--mps-saffron);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  font-size: clamp(0.85rem, 1.35vw, 1.65rem);
+  line-height: 1.3;
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+}
+
+.school-tagline-sub {
+  color: #5a687c;
+  font-weight: 500;
+  font-size: clamp(0.75rem, 0.92vw, 1.05rem);
+  margin-top: 0.35rem;
+  letter-spacing: 0.2px;
+}
+
+.header-divider-v {
+  width: 1px;
+  height: 150px;
+  background: linear-gradient(180deg, rgba(28, 63, 138, 0) 0%, rgba(28, 63, 138, 0.22) 50%, rgba(28, 63, 138, 0) 100%);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.header-divider-v::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background-color: #1c3f8a;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.header-contact-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.header-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: #1e293b;
+}
+
+.contact-pill-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #2364b8;
+  color: var(--crisp-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.contact-item:hover .contact-pill-icon {
+  background-color: var(--mps-navy);
+  transform: scale(1.05);
+}
+
+.contact-text-inline {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.contact-label-sm {
+  font-size: 0.92rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+.contact-value-bold {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #1c3f8a;
+}
+
+.header-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.15rem;
+}
+
+.btn-header-admissions {
+  background: linear-gradient(135deg, #1b73c9 0%, #2596e8 100%);
+  color: var(--crisp-white) !important;
+  border: none;
+  border-radius: 50px;
+  padding: 0.5rem 1.35rem 0.5rem 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(27, 115, 201, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-header-admissions:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(27, 115, 201, 0.38);
+  color: var(--crisp-white) !important;
+}
+
+.btn-header-admissions .adm-icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--crisp-white);
+  color: #1b73c9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+/* Bottom-Anchored Centered Royal-Blue Navigation Bar */
 .initial-nav-wrapper {
   position: relative;
   z-index: 1025;
-  margin-bottom: -26px;
-}
-
-.initial-royal-navbar {
-  background: linear-gradient(90deg, var(--mps-navy-dark) 0%, var(--mps-navy) 50%, var(--mps-navy-dark) 100%);
-  border: 1px solid rgba(156, 214, 247, 0.28);
-  border-radius: 12px;
-  box-shadow: 0 12px 28px rgba(11, 57, 117, 0.25);
-  padding: 0.35rem 1.4rem;
-  display: inline-flex;
+  background-color: #EEF7FF;
+  display: flex;
   justify-content: center;
 }
 
+.initial-royal-navbar {
+  background-color: #304F9D;
+  border-radius: 8px 8px 0 0;
+  width: 100%;
+  max-width: 1020px;
+  min-height: 64px;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.initial-royal-navbar .nav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-wrap: nowrap;
+}
+
 .initial-royal-navbar .nav-link {
-  color: rgba(255, 255, 255, 0.92) !important;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.65px;
-  padding: 0.68rem 0.95rem !important;
+  color: var(--crisp-white) !important;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  padding: 1.15rem 1rem !important;
   text-transform: uppercase;
   position: relative;
   transition: color 0.25s ease;
+  white-space: nowrap;
 }
 
 .initial-royal-navbar .nav-link:hover,
@@ -116,9 +269,9 @@
 .initial-royal-navbar .nav-link::after {
   content: '';
   position: absolute;
-  bottom: 6px;
-  left: 0.95rem;
-  right: 0.95rem;
+  bottom: 10px;
+  left: 1rem;
+  right: 1rem;
   height: 2.5px;
   background-color: var(--mps-saffron);
   border-radius: 2px;
@@ -176,10 +329,9 @@
   flex: 1 1 auto;
   min-width: 180px;
   max-width: 430px;
-  background: rgba(156, 214, 247, 0.14);
-  border: 1px solid rgba(156, 214, 247, 0.35);
-  border-radius: 50px;
-  padding: 0.2rem 0.75rem;
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0.5rem;
 }
 
 .utility-marquee-track {

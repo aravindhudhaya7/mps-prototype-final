@@ -1,6 +1,14 @@
 'use client';
 
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+import { usePathname } from 'next/navigation';
 import AdmissionModal from '@/components/AdmissionModal';
 import GalleryLightboxModal from '@/components/GalleryLightboxModal';
 import WingCurriculumModal from '@/components/WingCurriculumModal';
@@ -16,18 +24,50 @@ export function useSiteUI() {
 }
 
 export default function SiteUIProvider({ children }) {
+  const pathname = usePathname();
   const [admissionOpen, setAdmissionOpen] = useState(false);
   const [admissionResetKey, setAdmissionResetKey] = useState(0);
+  const [enquiryDrawerOpen, setEnquiryDrawerOpen] = useState(false);
+  const [enquiryDrawerResetKey, setEnquiryDrawerResetKey] = useState(0);
   const [galleryItem, setGalleryItem] = useState(null);
   const [wingItem, setWingItem] = useState(null);
 
-  const openAdmissionModal = useCallback((event) => {
-    if (event && typeof event.preventDefault === 'function') {
-      event.preventDefault();
-    }
-    setAdmissionResetKey((prev) => prev + 1);
-    setAdmissionOpen(true);
+  useEffect(() => {
+    setEnquiryDrawerOpen(window.innerWidth >= 992);
   }, []);
+
+  const openEnquiryDrawer = useCallback(() => {
+    setEnquiryDrawerResetKey((prev) => prev + 1);
+    setEnquiryDrawerOpen(true);
+  }, []);
+
+  const closeEnquiryDrawer = useCallback(() => {
+    setEnquiryDrawerOpen(false);
+  }, []);
+
+  const toggleEnquiryDrawer = useCallback(() => {
+    setEnquiryDrawerOpen((prev) => !prev);
+  }, []);
+
+  const openAdmissionModal = useCallback(
+    (event) => {
+      if (event && typeof event.preventDefault === 'function') {
+        event.preventDefault();
+      }
+      if (pathname === '/') {
+        const homeEl = document.getElementById('home');
+        if (homeEl) {
+          homeEl.scrollIntoView({ behavior: 'smooth' });
+        }
+        setEnquiryDrawerResetKey((prev) => prev + 1);
+        setEnquiryDrawerOpen(true);
+        return;
+      }
+      setAdmissionResetKey((prev) => prev + 1);
+      setAdmissionOpen(true);
+    },
+    [pathname]
+  );
 
   const closeAdmissionModal = useCallback(() => {
     setAdmissionOpen(false);
@@ -53,6 +93,11 @@ export default function SiteUIProvider({ children }) {
     () => ({
       openAdmissionModal,
       closeAdmissionModal,
+      enquiryDrawerOpen,
+      enquiryDrawerResetKey,
+      openEnquiryDrawer,
+      closeEnquiryDrawer,
+      toggleEnquiryDrawer,
       openGalleryModal,
       closeGalleryModal,
       openWingModal,
@@ -61,6 +106,11 @@ export default function SiteUIProvider({ children }) {
     [
       openAdmissionModal,
       closeAdmissionModal,
+      enquiryDrawerOpen,
+      enquiryDrawerResetKey,
+      openEnquiryDrawer,
+      closeEnquiryDrawer,
+      toggleEnquiryDrawer,
       openGalleryModal,
       closeGalleryModal,
       openWingModal,

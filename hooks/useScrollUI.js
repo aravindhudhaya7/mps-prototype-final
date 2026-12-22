@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Tracks scroll position for the dual-state sticky navbar (>135px on desktop)
+ * Tracks scroll position for the dual-state sticky navbar
+ * (revealed once scrolled past `.top-brand-header` on desktop)
  * and the back-to-top button (>280px).
  */
 export function useScrollUI() {
@@ -14,7 +15,9 @@ export function useScrollUI() {
     function handleScroll() {
       const y = window.scrollY;
       if (window.innerWidth >= 992) {
-        setShowStickyNav(y > 135);
+        const headerEl = document.querySelector('.top-brand-header');
+        const headerBottom = headerEl ? headerEl.offsetHeight : 300;
+        setShowStickyNav(y >= headerBottom);
       } else {
         setShowStickyNav(true);
       }

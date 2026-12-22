@@ -4,10 +4,17 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import AdmissionForm from '@/components/AdmissionForm';
+import { useSiteUI } from '@/components/SiteUIProvider';
 import { HERO_SLIDES } from '@/lib/siteData';
 
 export default function HeroSection() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const {
+    enquiryDrawerOpen,
+    enquiryDrawerResetKey,
+    closeEnquiryDrawer,
+    toggleEnquiryDrawer,
+  } = useSiteUI();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -16,6 +23,16 @@ export default function HeroSection() {
 
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && enquiryDrawerOpen) {
+        closeEnquiryDrawer();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [enquiryDrawerOpen, closeEnquiryDrawer]);
 
   const handlePrev = () => {
     setActiveSlide(
@@ -85,11 +102,10 @@ export default function HeroSection() {
         </button>
       </div>
 
-      {/* Foreground Hero Content & Floating Admission Enquiry Form */}
+      {/* Foreground Hero Content */}
       <div className="hero-content-layer position-absolute top-0 start-0 end-0 bottom-0 d-flex align-items-center mps-pointer-none">
         <div className="container mps-pointer-auto">
           <div className="row align-items-center g-4 g-lg-5">
-            {/* Left Copy */}
             <div
               className="col-lg-7 text-white"
               data-aos="fade-right"
@@ -126,30 +142,60 @@ export default function HeroSection() {
                 </Link>
               </div>
             </div>
-
-            {/* Right Floating Glassmorphic Admission Form */}
-            <div
-              className="col-lg-5"
-              data-aos="fade-left"
-              data-aos-duration="850"
-            >
-              <div id="admissionFormCard" className="enquiry-glass-card">
-                <div className="text-center mb-3">
-                  <span className="badge bg-mps-gold-soft text-mps-saffron border border-warning-subtle rounded-pill px-3 py-1 mb-1 fw-semibold mps-badge-xs">
-                    ACADEMIC YEAR 2027-28
-                  </span>
-                  <h3 className="enquiry-card-title mb-1">
-                    ADMISSION ENQUIRY FORM
-                  </h3>
-                  <p className="text-muted small mb-0">
-                    Connect with our Mangadu Admissions Counselors
-                  </p>
-                </div>
-
-                <AdmissionForm idPrefix="hero" />
-              </div>
-            </div>
           </div>
+        </div>
+      </div>
+
+      {/* Slide-Out Admission Enquiry Panel (Inside Hero Banner Only) */}
+      <div
+        id="enquiryDrawerWrapper"
+        className={`enquiry-drawer-wrapper${enquiryDrawerOpen ? ' is-open' : ''}`}
+        aria-live="polite"
+      >
+        <button
+          type="button"
+          id="enquiryOpenTab"
+          className="enquiry-open-tab"
+          aria-label="Toggle Admission Enquiry Form"
+          aria-expanded={enquiryDrawerOpen}
+          aria-controls="admissionFormCard"
+          onClick={toggleEnquiryDrawer}
+        >
+          <i
+            id="enquiryToggleIcon"
+            className={
+              enquiryDrawerOpen
+                ? 'fa-solid fa-xmark'
+                : 'fa-solid fa-chevron-left'
+            }
+          />
+          <span id="enquiryToggleLabel" className="enquiry-open-tab-text">
+            {enquiryDrawerOpen
+              ? 'ADMISSION ENQUIRY HIDE'
+              : 'ADMISSION ENQUIRY OPEN'}
+          </span>
+        </button>
+
+        <div
+          id="admissionFormCard"
+          className="enquiry-glass-card"
+          role="dialog"
+          aria-labelledby="enquiryDrawerTitle"
+        >
+          <div className="enquiry-drawer-header">
+            <h3 id="enquiryDrawerTitle" className="enquiry-card-title">
+              ADMISSION ENQUIRY
+            </h3>
+            <p className="enquiry-card-subtitle">
+              Apply now for a bright future
+            </p>
+          </div>
+
+          <AdmissionForm
+            idPrefix="hero"
+            variant="drawer"
+            resetKey={enquiryDrawerResetKey}
+          />
         </div>
       </div>
     </section>

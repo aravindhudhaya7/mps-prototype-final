@@ -20,7 +20,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Scrolled White Stationed Navbar (Revealed smoothly on scroll > 135px) */}
+      {/* Scrolled White Stationed Navbar & Mobile Slide-Out Drawer */}
       <nav
         id="scrolledNavbar"
         className={`scrolled-sticky-navbar navbar navbar-expand-lg bg-mps-sky-tint${
@@ -35,21 +35,19 @@ export default function Navbar() {
           >
             <Image
               src={SCHOOL_INFO.logoPath}
-              alt="Mangadu Public School Logo"
-              width={126}
-              height={126}
+              alt="Mangadu Public School Official Logo"
+              width={70}
+              height={70}
               className="mps-logo-img"
               priority
             />
             <div>
-              <div className="school-title-main h4 mb-0">
-                {SCHOOL_INFO.name}
+              <div className="school-title-main fs-6">{SCHOOL_INFO.name}</div>
+              <div className="school-subtitle-sub d-none d-lg-block mps-sticky-subtitle-desktop">
+                {SCHOOL_INFO.subtitleStickyDesktop}
               </div>
-              <div className="school-subtitle-sub mt-1">
+              <div className="school-subtitle-sub d-lg-none mps-sticky-subtitle-mobile">
                 {SCHOOL_INFO.subtitle}
-              </div>
-              <div className="small text-secondary fw-medium mt-0 mps-brand-motto">
-                {SCHOOL_INFO.motto}
               </div>
             </div>
           </Link>
@@ -71,6 +69,16 @@ export default function Navbar() {
             }`}
             id="stickyNavbarCollapse"
           >
+            <button
+              type="button"
+              id="mobileDrawerCloseBtn"
+              className="mobile-drawer-close d-lg-none"
+              aria-label="Close navigation"
+              onClick={handleCloseMobile}
+            >
+              <i className="fa-solid fa-xmark" />
+            </button>
+
             <ul
               id="stickyNavLinks"
               className="navbar-nav align-items-lg-center gap-lg-1 mt-3 mt-lg-0"
@@ -86,111 +94,108 @@ export default function Navbar() {
                   </Link>
                 </li>
               ))}
-              <li className="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <li className="nav-item ms-lg-2 mt-2 mt-lg-0 border-0">
                 <a
                   href="#admissionFormCard"
                   onClick={(e) => {
                     handleCloseMobile();
                     openAdmissionModal(e);
                   }}
-                  className="btn btn-mps-saffron btn-sm rounded-pill px-3 py-2 admission-popup-trigger"
+                  className="btn-header-admissions admission-popup-trigger mps-btn-admissions-compact"
                 >
-                  <i className="fa-solid fa-graduation-cap me-1" /> Admissions{' '}
-                  {SCHOOL_INFO.admissionYear}
+                  <span className="adm-icon-badge mps-adm-badge-compact">
+                    <i className="fa-solid fa-graduation-cap" />
+                  </span>
+                  <span>Admissions {SCHOOL_INFO.admissionYear}</span>
                 </a>
               </li>
             </ul>
+
+            <a
+              href={SCHOOL_INFO.phoneHref}
+              className="mobile-drawer-call d-lg-none"
+            >
+              <i className="fa-solid fa-phone mobile-drawer-call-icon" />
+              <div>
+                <div className="mps-drawer-call-label">CALL NOW</div>
+                <div className="mps-drawer-call-number">
+                  {SCHOOL_INFO.phoneDisplay}
+                </div>
+              </div>
+            </a>
           </div>
         </div>
       </nav>
 
       {/* Desktop Brand Header */}
-      <header className="top-brand-header bg-mps-sky-tint py-3 d-none d-lg-block">
-        <div className="container">
-          <div className="row align-items-center">
-            {/* Official MPS Crest & School Title */}
-            <div className="col-lg-6">
-              <Link
-                href="/"
-                className="d-flex align-items-center gap-3 text-decoration-none"
-              >
-                <Image
-                  src={SCHOOL_INFO.logoPath}
-                  alt="Mangadu Public School Logo"
-                  width={126}
-                  height={126}
-                  className="mps-logo-img"
-                  priority
-                />
-                <div>
-                  <div className="school-title-main h4 mb-0">
-                    {SCHOOL_INFO.name}
-                  </div>
-                  <div className="school-subtitle-sub mt-1">
-                    {SCHOOL_INFO.subtitle}
-                  </div>
-                  <div className="small text-secondary fw-medium mt-0 mps-brand-motto">
-                    {SCHOOL_INFO.motto}
-                  </div>
+      <header className="top-brand-header">
+        <div className="header-main-grid">
+          {/* Left Section: Official MPS Crest & School Branding */}
+          <Link href="/" className="header-branding-link">
+            <Image
+              src={SCHOOL_INFO.logoPath}
+              alt="Mangadu Public School Official Logo"
+              width={225}
+              height={225}
+              className="header-crest-logo mps-logo-img"
+              priority
+            />
+            <div className="header-brand-text">
+              <div className="school-title-main">{SCHOOL_INFO.name}</div>
+              <div className="school-subtitle-sub">{SCHOOL_INFO.subtitle}</div>
+              <div className="school-tagline-sub">
+                {SCHOOL_INFO.taglineWithPin}
+              </div>
+            </div>
+          </Link>
+
+          {/* Subtle Vertical Divider */}
+          <div className="header-divider-v" aria-hidden="true" />
+
+          {/* Right Section: Contact Information & Admission Button */}
+          <div className="header-contact-col">
+            <div className="header-contact-list">
+              <a href={SCHOOL_INFO.phoneHref} className="contact-item">
+                <span className="contact-pill-icon">
+                  <i className="fa-solid fa-phone" />
+                </span>
+                <div className="contact-text-inline">
+                  <span className="contact-label-sm">Admissions Helpline:</span>
+                  <span className="contact-value-bold">
+                    {SCHOOL_INFO.phoneDisplay}
+                  </span>
                 </div>
-              </Link>
+              </a>
+              <a href={SCHOOL_INFO.emailHref} className="contact-item">
+                <span className="contact-pill-icon">
+                  <i className="fa-solid fa-envelope" />
+                </span>
+                <div className="contact-text-inline">
+                  <span className="contact-label-sm">Official Email:</span>
+                  <span className="contact-value-bold">
+                    {SCHOOL_INFO.email}
+                  </span>
+                </div>
+              </a>
             </div>
 
-            {/* Campus Contact & Saffron CTA */}
-            <div className="col-lg-6">
-              <div className="d-flex align-items-center justify-content-end gap-4">
-                <div className="d-flex flex-column gap-2">
-                  <a
-                    href={SCHOOL_INFO.phoneHref}
-                    className="contact-item d-flex align-items-center gap-2 text-decoration-none text-dark"
-                  >
-                    <span className="contact-pill-icon">
-                      <i className="fa-solid fa-phone" />
-                    </span>
-                    <div className="lh-sm">
-                      <div className="text-muted mps-contact-label">
-                        Admissions Helpline
-                      </div>
-                      <div className="small fw-bold text-mps-navy">
-                        {SCHOOL_INFO.phoneDisplay}
-                      </div>
-                    </div>
-                  </a>
-                  <a
-                    href={SCHOOL_INFO.emailHref}
-                    className="contact-item d-flex align-items-center gap-2 text-decoration-none text-dark"
-                  >
-                    <span className="contact-pill-icon">
-                      <i className="fa-solid fa-envelope" />
-                    </span>
-                    <div className="lh-sm">
-                      <div className="text-muted mps-contact-label">
-                        Official Email
-                      </div>
-                      <div className="small fw-bold text-mps-navy">
-                        {SCHOOL_INFO.email}
-                      </div>
-                    </div>
-                  </a>
-                </div>
-
-                <a
-                  href="#admissionFormCard"
-                  onClick={openAdmissionModal}
-                  className="btn btn-mps-saffron rounded-pill px-4 py-2.5 admission-popup-trigger"
-                >
-                  <i className="fa-solid fa-pen-to-square me-1" /> Admissions{' '}
-                  {SCHOOL_INFO.admissionYear}
-                </a>
-              </div>
+            <div className="header-actions-row">
+              <a
+                href="#admissionFormCard"
+                onClick={openAdmissionModal}
+                className="btn-header-admissions admission-popup-trigger"
+              >
+                <span className="adm-icon-badge">
+                  <i className="fa-solid fa-graduation-cap" />
+                </span>
+                <span>Admissions 2027–28</span>
+              </a>
             </div>
           </div>
         </div>
-      </header>
 
-      {/* Centered Floating Deep Navy Navigation Bar */}
-      <div className="initial-nav-wrapper d-none d-lg-block text-center">
-        <div className="container">
+        {/* Bottom-Anchored Centered Royal-Blue Navigation Bar */}
+        <div className="initial-nav-wrapper d-none d-lg-flex">
           <nav className="initial-royal-navbar" aria-label="Primary Navigation">
             <ul className="nav">
               {NAV_LINKS.map((link) => (
@@ -206,7 +211,7 @@ export default function Navbar() {
             </ul>
           </nav>
         </div>
-      </div>
+      </header>
     </>
   );
 }

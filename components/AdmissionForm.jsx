@@ -13,10 +13,15 @@ const INITIAL_FORM = {
   residentialArea: '',
 };
 
-export default function AdmissionForm({ idPrefix = 'hero', resetKey = 0 }) {
+export default function AdmissionForm({
+  idPrefix = 'hero',
+  resetKey = 0,
+  variant = 'default',
+}) {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [dobInputType, setDobInputType] = useState('text');
   const [validated, setValidated] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState('');
 
   useEffect(() => {
@@ -40,6 +45,7 @@ export default function AdmissionForm({ idPrefix = 'hero', resetKey = 0 }) {
       return;
     }
 
+    setSubmitting(true);
     const student = formData.studentName.trim();
     const grade = formData.gradeApplying;
 
@@ -49,7 +55,10 @@ export default function AdmissionForm({ idPrefix = 'hero', resetKey = 0 }) {
     setFormData(INITIAL_FORM);
     setDobInputType('text');
     setValidated(false);
+    setSubmitting(false);
   };
+
+  const isDrawer = variant === 'drawer';
 
   return (
     <>
@@ -72,37 +81,77 @@ export default function AdmissionForm({ idPrefix = 'hero', resetKey = 0 }) {
               required
             />
           </div>
-          <div className="col-12">
-            <input
-              type="text"
-              className="form-control"
-              id={`${idPrefix}ParentName`}
-              name="parentName"
-              placeholder="Parent / Guardian Name *"
-              value={formData.parentName}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <div className="col-sm-6">
-            <select
-              className="form-select"
-              id={`${idPrefix}GradeApplying`}
-              name="gradeApplying"
-              value={formData.gradeApplying}
-              onChange={handleChange}
-              required
-            >
-              <option value="" disabled>
-                Grade Applying For *
-              </option>
-              {GRADE_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
+
+          {isDrawer ? (
+            <>
+              <div className="col-12">
+                <select
+                  className="form-select"
+                  id={`${idPrefix}GradeApplying`}
+                  name="gradeApplying"
+                  value={formData.gradeApplying}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="" disabled>
+                    Grade Applying For *
+                  </option>
+                  {GRADE_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="col-12">
+                <input
+                  type="text"
+                  className="form-control"
+                  id={`${idPrefix}ParentName`}
+                  name="parentName"
+                  placeholder="Father's / Guardian's Name *"
+                  value={formData.parentName}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="col-12">
+                <input
+                  type="text"
+                  className="form-control"
+                  id={`${idPrefix}ParentName`}
+                  name="parentName"
+                  placeholder="Parent / Guardian Name *"
+                  value={formData.parentName}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="col-sm-6">
+                <select
+                  className="form-select"
+                  id={`${idPrefix}GradeApplying`}
+                  name="gradeApplying"
+                  value={formData.gradeApplying}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="" disabled>
+                    Grade Applying For *
+                  </option>
+                  {GRADE_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </>
+          )}
+
           <div className="col-sm-6">
             <input
               type={dobInputType}
@@ -144,25 +193,48 @@ export default function AdmissionForm({ idPrefix = 'hero', resetKey = 0 }) {
               required
             />
           </div>
-          <div className="col-12">
+          <div className={isDrawer ? 'col-sm-6' : 'col-12'}>
             <input
               type="text"
               className="form-control"
               id={`${idPrefix}ResidentialArea`}
               name="residentialArea"
-              placeholder="Residential Area (Mangadu, Porur, Poonamallee, Kundrathur)"
+              placeholder={
+                isDrawer
+                  ? 'Residential Area'
+                  : 'Residential Area (Mangadu, Porur, Poonamallee, Kundrathur)'
+              }
               value={formData.residentialArea}
               onChange={handleChange}
             />
           </div>
           <div className="col-12 mt-3">
-            <button
-              type="submit"
-              className="btn btn-mps-navy w-100 py-2.5 rounded-3"
-            >
-              SUBMIT ADMISSION ENQUIRY{' '}
-              <i className="fa-solid fa-paper-plane ms-2 text-warning" />
-            </button>
+            {isDrawer ? (
+              <button
+                type="submit"
+                id={`${idPrefix}EnquirySubmitBtn`}
+                className="btn-enquiry-submit"
+                disabled={submitting}
+              >
+                <span>{submitting ? 'SUBMITTING...' : 'SUBMIT ENQUIRY'}</span>
+                <i
+                  className={
+                    submitting
+                      ? 'fa-solid fa-spinner fa-spin'
+                      : 'fa-solid fa-arrow-right'
+                  }
+                />
+              </button>
+            ) : (
+              <button
+                type="submit"
+                className="btn btn-mps-navy w-100 py-2.5 rounded-3"
+                disabled={submitting}
+              >
+                SUBMIT ADMISSION ENQUIRY{' '}
+                <i className="fa-solid fa-paper-plane ms-2 text-warning" />
+              </button>
+            )}
           </div>
         </div>
       </form>

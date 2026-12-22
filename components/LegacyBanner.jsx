@@ -72,17 +72,17 @@ export default function LegacyBanner() {
                   YEARS
                 </text>
                 <path
-                  d="M32 126H168L158 141L168 154H32L42 141L32 126Z"
+                  d="M16 126H184L174 141L184 154H16L26 141L16 126Z"
                   fill="#0b3975"
                 />
                 <text
                   x="100"
-                  y="144"
+                  y="143.5"
                   textAnchor="middle"
                   fill="#ffffff"
-                  fontSize="10.5"
+                  fontSize="7.5"
                   fontWeight="600"
-                  letterSpacing="1.2"
+                  letterSpacing="0.4"
                 >
                   EXCELLENCE • EST. 2011
                 </text>
